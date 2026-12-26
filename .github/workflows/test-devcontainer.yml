@@ -1,6 +1,7 @@
 name: Test DevContainer Image
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'testdata/**'
@@ -81,6 +82,8 @@ jobs:
 
             # Test Docker-in-Docker
             echo "Testing Docker-in-Docker functionality..."
+            iptables --version; update-alternatives --query iptables | grep Value || true
+            tail -n 15 /tmp/dockerd.log || true
             docker ps
             docker network ls
             docker run --rm hello-world
